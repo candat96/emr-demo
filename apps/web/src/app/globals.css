@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset preflight conflicts with antd */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* Antd + Tailwind coexistence */
+button {
+  font-family: inherit;
+}
+
+/* Clinical severity indicator utilities */
+.clinical-critical {
+  color: #cf1322;
+  border-color: #cf1322;
+}
+
+.clinical-urgent {
+  color: #d46b08;
+  border-color: #d46b08;
+}
+
+.clinical-warning {
+  color: #d4b106;
+  border-color: #d4b106;
+}
+
+.clinical-info {
+  color: #0958d9;
+  border-color: #0958d9;
+}
+
+.clinical-normal {
+  color: #389e0d;
+  border-color: #389e0d;
+}
+
+/* Minimum touch target for clinical use (44px) */
+.clinical-touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* High contrast focus ring for accessibility */
+*:focus-visible {
+  outline: 2px solid #1677ff;
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}

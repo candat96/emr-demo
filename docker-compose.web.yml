@@ -1,0 +1,18 @@
+# ============================================================
+# EMR SaaS — Web Only (deploy lên server)
+# Usage: docker compose -f docker-compose.web.yml up -d --build
+# ============================================================
+
+services:
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: emr-web
+    ports:
+      - "8099:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    restart: unless-stopped
