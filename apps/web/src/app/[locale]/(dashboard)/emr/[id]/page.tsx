@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { Typography, Button, Space, Alert, Tabs, Card, Tag, Divider, Result } from 'antd';
 import {
@@ -13,6 +13,7 @@ import {
   CalendarOutlined,
   BookOutlined,
   FolderOutlined,
+  PlusOutlined,
 } from '@ant-design/icons';
 import { useTranslations } from 'next-intl';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -25,6 +26,7 @@ import { VitalSignsForm } from '@/components/emr/VitalSignsForm';
 import { VitalSignsChart } from '@/components/emr/VitalSignsChart';
 import { DiagnosisSelector } from '@/components/emr/DiagnosisSelector';
 import { DiagnosisTable } from '@/components/emr/DiagnosisTable';
+import { OrderEntryForm } from '@/components/emr/OrderEntryForm';
 import { getEncounterById, getTimelineByEncounter, getEncountersByPatient } from '@/mocks/encounters';
 import { getRichEncounterById, getRichTimelineByEncounter } from '@/mocks/encounterRich';
 import { mockPatientsFull } from '@/mocks/patientsFull';
@@ -39,6 +41,7 @@ export default function EncounterWorkspacePage() {
   const tPatients = useTranslations('patients');
 
   const encounterId = params.id as string;
+  const [orderFormOpen, setOrderFormOpen] = useState(false);
   // Prioritize rich mock data (full demo), fallback to regular mock
   const encounter = getRichEncounterById(encounterId) ?? getEncounterById(encounterId);
 
@@ -118,7 +121,34 @@ export default function EncounterWorkspacePage() {
     {
       key: 'orders',
       label: <span><MedicineBoxOutlined /> {t('rightPanel.orders')}</span>,
-      children: <MedicalOrderPanel orders={encounter.medicalOrders} />,
+      children: (
+        <div>
+          {(encounter.status === 'in_progress' || encounter.status === 'draft') && (
+            <div style={{ padding: '8px 12px' }}>
+              <Button
+                type="primary"
+                icon={<PlusOutlined />}
+                block
+                onClick={() => setOrderFormOpen(true)}
+              >
+                {t('orders.createOrder')}
+              </Button>
+            </div>
+          )}
+          <MedicalOrderPanel orders={encounter.medicalOrders} />
+          <OrderEntryForm
+            encounterId={encounter.id}
+            patientName={encounter.patientName}
+            doctorName={encounter.doctorName}
+            open={orderFormOpen}
+            onClose={() => setOrderFormOpen(false)}
+            onSubmit={(newOrders) => {
+              console.log('New orders:', newOrders);
+            }}
+            existingOrders={encounter.medicalOrders}
+          />
+        </div>
+      ),
     },
     {
       key: 'timeline',
